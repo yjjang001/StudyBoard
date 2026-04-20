@@ -188,11 +188,37 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Ne
 ::-webkit-scrollbar-thumb{background:var(--border-d);border-radius:3px}
 ::-webkit-scrollbar-thumb:hover{background:var(--text3)}
 
+/* ===== ROADMAP TAB ===== */
+.roadmap-stack{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.stack-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;transition:box-shadow .15s}
+.stack-card:hover{box-shadow:var(--sh2)}
+.stack-icon{font-size:28px;line-height:1}
+.stack-name{font-size:13.5px;font-weight:700;color:var(--text)}
+.stack-desc{font-size:12.5px;color:var(--text2);line-height:1.5}
+.stack-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r-full);font-size:11px;font-weight:600;margin-top:2px;width:fit-content}
+
+.option-cards{display:flex;flex-direction:column;gap:12px}
+.option-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--r-lg);padding:20px;cursor:pointer;transition:all .2s;position:relative}
+.option-card:hover{border-color:var(--border-d);box-shadow:var(--sh2)}
+.option-card.selected{border-color:var(--pri);background:var(--pri-l)}
+.option-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.option-label{font-size:18px;font-weight:900;color:var(--pri);width:32px;height:32px;border-radius:50%;background:var(--pri-l);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.option-card.selected .option-label{background:var(--pri);color:#fff}
+.option-title{font-size:15px;font-weight:700;color:var(--text);flex:1}
+.option-desc{font-size:13.5px;color:var(--text2);line-height:1.65;padding-left:44px}
+.option-status{display:flex;gap:6px;margin-top:12px;padding-left:44px}
+.status-btn{padding:4px 12px;border-radius:var(--r-full);font-size:12px;font-weight:600;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;transition:all .15s;font-family:inherit}
+.status-btn:hover{border-color:var(--border-d)}
+.status-btn.todo.on{background:#f1f5f9;border-color:#94a3b8;color:#475569}
+.status-btn.doing.on{background:#fffbeb;border-color:#d97706;color:#d97706}
+.status-btn.done.on{background:#f0fdf4;border-color:#16a34a;color:#16a34a}
+
 /* RESPONSIVE */
 @media(max-width:768px){
   .plan-stats{grid-template-columns:repeat(2,1fr)}
   .cards-layout{grid-template-columns:1fr}
   .spec-layout{grid-template-columns:1fr}
+  .roadmap-stack{grid-template-columns:repeat(2,1fr)}
   .header-inner{padding:0 16px;gap:12px}
   .main{padding:20px 16px 60px}
   .nav-item span{display:none}
@@ -211,6 +237,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Ne
       <button class="nav-item" data-tab="timeline">📅 <span>학습 타임라인</span></button>
       <button class="nav-item" data-tab="cards">🃏 <span>복습 카드</span></button>
       <button class="nav-item" data-tab="spec">🏆 <span>스펙 & 뱃지</span></button>
+      <button class="nav-item" data-tab="roadmap">🗺️ <span>프로젝트 로드맵</span></button>
     </nav>
     <span class="today-badge" id="headerDate"></span>
   </div>
@@ -518,6 +545,93 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Ne
     </div>
   </div>
 
+  <!-- ===== 프로젝트 로드맵 ===== -->
+  <div class="panel" id="panel-roadmap">
+    <h2 class="section-title" style="margin-bottom:20px">🗺️ 프로젝트 핵심 로드맵</h2>
+
+    <div class="roadmap-stack">
+      <div class="stack-card">
+        <div class="stack-icon">🗄️</div>
+        <div class="stack-name">Notion</div>
+        <div class="stack-desc">별도 백엔드 없이 Notion을 메인 DB로 사용. 복잡한 인증/운영 불필요.</div>
+        <span class="stack-tag" style="background:var(--surface2);color:var(--text2)">Database</span>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">⚡</div>
+        <div class="stack-name">Next.js + Vercel</div>
+        <div class="stack-desc">Next.js 프레임워크로 웹 구축, Vercel로 자동 배포 환경 구성.</div>
+        <span class="stack-tag" style="background:var(--pri-l);color:var(--pri-d)">Framework</span>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">📅</div>
+        <div class="stack-name">react-big-calendar</div>
+        <div class="stack-desc">학습 기록을 날짜별로 시각화하는 달력 뷰. 타임테이블 시간순 정렬.</div>
+        <span class="stack-tag" style="background:var(--teal-l);color:var(--teal)">Visualization</span>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🔀</div>
+        <div class="stack-name">GitHub 계정 분리</div>
+        <div class="stack-desc">회사/개인 환경 완전 분리. 신규 GitHub 계정 + git config 이메일 분리.</div>
+        <span class="stack-tag" style="background:var(--amber-l);color:var(--amber)">Environment</span>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:700;color:var(--text)">⚡ 지금 당장 시작해야 할 실행 단계</h3>
+      <span style="font-size:12px;color:var(--text3)">카드를 클릭해 선택 · 상태를 업데이트하세요</span>
+    </div>
+
+    <div class="option-cards">
+      <div class="option-card" id="opt-A" onclick="selectOption('A')">
+        <div class="option-header">
+          <div class="option-label">A</div>
+          <div class="option-title">프로젝트 초기화 및 환경 설정 (빌드 시작)</div>
+        </div>
+        <div class="option-desc">
+          Next.js 프로젝트를 생성하고 로컬 Git 환경을 설정합니다.<br>
+          회사/개인 계정 분리 세팅(git config 이메일, SSH 키) 포함.
+        </div>
+        <div class="option-status">
+          <button class="status-btn todo" onclick="setStatus(event,'A','todo')">⬜ 시작 전</button>
+          <button class="status-btn doing" onclick="setStatus(event,'A','doing')">🔄 진행 중</button>
+          <button class="status-btn done" onclick="setStatus(event,'A','done')">✅ 완료</button>
+        </div>
+      </div>
+
+      <div class="option-card" id="opt-B" onclick="selectOption('B')">
+        <div class="option-header">
+          <div class="option-label">B</div>
+          <div class="option-title">노션 데이터 연동 확인 (API 테스트)</div>
+        </div>
+        <div class="option-desc">
+          Notion 데이터베이스 ID를 확보하고, API를 통해 공부 데이터를 정상적으로 불러오는지 확인합니다.<br>
+          이게 성공하면 나머지는 시각화만 하면 됩니다.
+        </div>
+        <div class="option-status">
+          <button class="status-btn todo" onclick="setStatus(event,'B','todo')">⬜ 시작 전</button>
+          <button class="status-btn doing" onclick="setStatus(event,'B','doing')">🔄 진행 중</button>
+          <button class="status-btn done" onclick="setStatus(event,'B','done')">✅ 완료</button>
+        </div>
+      </div>
+
+      <div class="option-card" id="opt-C" onclick="selectOption('C')">
+        <div class="option-header">
+          <div class="option-label">C</div>
+          <div class="option-title">달력 뷰 UI 구현 (우선순위 시각화)</div>
+        </div>
+        <div class="option-desc">
+          데이터는 더미(Dummy)로 넣고, 우선 달력을 화면에 띄우는 작업부터 합니다.<br>
+          눈에 보이는 결과물을 먼저 만들고 싶을 때 추천.
+        </div>
+        <div class="option-status">
+          <button class="status-btn todo" onclick="setStatus(event,'C','todo')">⬜ 시작 전</button>
+          <button class="status-btn doing" onclick="setStatus(event,'C','doing')">🔄 진행 중</button>
+          <button class="status-btn done" onclick="setStatus(event,'C','done')">✅ 완료</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </main>
 
 <script>
@@ -602,6 +716,7 @@ document.querySelectorAll('.nav-item').forEach(btn => {
     btn.classList.add('active');
     document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
     if (btn.dataset.tab === 'spec') { renderSpecs(); renderStats(); renderBadges(); }
+    if (btn.dataset.tab === 'roadmap') { renderRoadmap(); }
   });
 });
 
@@ -952,6 +1067,38 @@ function updateDate() {
     `${n.getFullYear()}.${p2(n.getMonth()+1)}.${p2(n.getDate())} ${day}`;
 }
 
+// ===== ROADMAP =====
+function selectOption(key) {
+  db.roadmapSelected = key;
+  save();
+  renderRoadmap();
+}
+
+function setStatus(e, key, status) {
+  e.stopPropagation();
+  if (!db.roadmapStatus) db.roadmapStatus = {};
+  db.roadmapStatus[key] = status;
+  save();
+  renderRoadmap();
+  const labels = {todo:'시작 전으로 변경했어요', doing:'진행 중으로 변경했어요 🔄', done:'완료! 수고했어요 🎉'};
+  toast(labels[status], status === 'done' ? '🎉' : '📌');
+}
+
+function renderRoadmap() {
+  const sel = db.roadmapSelected || null;
+  const statuses = db.roadmapStatus || {};
+  ['A','B','C'].forEach(key => {
+    const card = document.getElementById('opt-' + key);
+    if (!card) return;
+    card.classList.toggle('selected', sel === key);
+    const st = statuses[key] || 'todo';
+    card.querySelectorAll('.status-btn').forEach(btn => {
+      btn.classList.remove('on');
+      if (btn.classList.contains(st)) btn.classList.add('on');
+    });
+  });
+}
+
 // ===== INIT =====
 function init() {
   db = load();
@@ -962,6 +1109,7 @@ function init() {
   renderPlans();
   renderTimeline();
   renderCards();
+  renderRoadmap();
 }
 
 init();
